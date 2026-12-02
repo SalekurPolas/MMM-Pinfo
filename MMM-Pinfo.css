@@ -1,7 +1,7 @@
 .Pinfo {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 3em;
+  column-gap: 2em;
   row-gap: 0;
   grid-auto-rows: 1.2em;
   justify-content: flex-start;
