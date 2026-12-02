@@ -157,6 +157,9 @@ Module.register('MMM-Pinfo', {
             this.config.itemAlign = 'center';
         }
 
+        this.labelSize = this.computeLabelSize();
+        this.containerSize = this.config.containerSize || 160;
+
         this.sendSocketNotification('CONFIG', this.config);
     },
 
@@ -224,6 +227,7 @@ Module.register('MMM-Pinfo', {
         let label = document.createElement("div");
         label.className = "label";
         label.style.width = this.labelSize + "px";
+        label.style.flex = "0 0 " + this.labelSize + "px";
         label.style.textAlign = this.config.labelAlign;
 
         if (this.config.showIcons && iconKey && this.config.icons && this.config.icons[iconKey]) {
@@ -239,6 +243,8 @@ Module.register('MMM-Pinfo', {
         let container = document.createElement("div");
         container.className = "container";
         container.style.width = this.containerSize + "px";
+        container.style.flex = "1 1 auto";
+        container.style.minWidth = "0";
 
         let value = document.createElement("div");
         value.className = "value";
@@ -264,6 +270,7 @@ Module.register('MMM-Pinfo', {
         let label = document.createElement("div");
         label.className = "label";
         label.style.width = this.labelSize + "px";
+        label.style.flex = "0 0 " + this.labelSize + "px";
         label.style.textAlign = this.config.labelAlign;
 
         if (this.config.showIcons && iconKey && this.config.icons && this.config.icons[iconKey]) {
@@ -279,6 +286,8 @@ Module.register('MMM-Pinfo', {
         let container = document.createElement("div");
         container.className = "container";
         container.style.width = this.containerSize + "px";
+        container.style.flex = "1 1 auto";
+        container.style.minWidth = "0";
 
         let total = document.createElement("div");
         total.className = "total";
@@ -569,9 +578,41 @@ Module.register('MMM-Pinfo', {
             this.checkWarning();
 
             this.config.containerSize ? this.containerSize = this.config.containerSize : this.containerSize = (this.container * 7) + 10;
-            this.config.labelSize ? this.labelSize = this.config.labelSize : this.labelSize = (this.item * 7) + 10;
+            this.labelSize = this.computeLabelSize();
             this.updateDom();
         }
+    },
+
+    getDisplayedLabels: function() {
+        const c = this.config || {};
+        const labels = [];
+        if (c.DEVICE && c.DEVICE.displayModel) labels.push(c.DEVICE.labelModel);
+        if (c.DEVICE && c.DEVICE.displaySerial) labels.push(c.DEVICE.labelSerial);
+        if (c.OS && c.OS.displayOs) labels.push(c.OS.labelOs);
+        if (c.NETWORK && c.NETWORK.displayType) labels.push(c.NETWORK.labelType);
+        if (c.NETWORK && c.NETWORK.displayIPv4) labels.push(c.NETWORK.labelIPv4);
+        if (c.NETWORK && c.NETWORK.displayIPv6) labels.push(c.NETWORK.labelIPv6);
+        if (c.NETWORK && c.NETWORK.displayMac) labels.push(c.NETWORK.labelMac);
+        if (c.NETWORK && c.NETWORK.displayPing) labels.push(c.NETWORK.labelPing);
+        if (c.RAM && c.RAM.displayRam) labels.push(c.RAM.labelRam);
+        if (c.STORAGE && c.STORAGE.displayStorage) labels.push(c.STORAGE.labelStorage);
+        if (c.CPU && c.CPU.displayType) labels.push(c.CPU.labelType);
+        if (c.CPU && c.CPU.displayUsage) labels.push(c.CPU.labelUsage);
+        if (c.CPU && c.CPU.displayTemp) labels.push(c.CPU.labelTemp);
+        if (c.UPTIME && c.UPTIME.displayUptime) labels.push(c.UPTIME.labelUptime);
+        return labels;
+    },
+
+    computeLabelSize: function() {
+        if (this.config && this.config.labelSize) return this.config.labelSize;
+
+        const labels = this.getDisplayedLabels();
+        const maxLen = labels.reduce((max, label) => Math.max(max, String(label || '').length), 0);
+        const measuredLen = Math.max(maxLen, this.item || 0);
+        const iconPx = this.config && this.config.showIcons ? 30 : 0;
+        // Default MagicMirror font is ~20px (~11px/char). The previous 7px/char
+        // width let RAM/CPU value bars overlap the label text, especially with icons.
+        return Math.max(64, measuredLen * 11 + iconPx + 14);
     },
 
     merge: function(target, ...sources) {
