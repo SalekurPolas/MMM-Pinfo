@@ -12,14 +12,14 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 3em;
   height: 1.2em;
 }
 
 .Pinfo .item .label {
   order: 1;
   text-align: start;
-  padding-right: 15px;
+  padding-right: 0;
   color: #bdf;
   overflow: hidden;
   text-overflow: ellipsis;

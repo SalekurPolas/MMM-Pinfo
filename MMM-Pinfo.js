@@ -609,10 +609,9 @@ Module.register('MMM-Pinfo', {
         const labels = this.getDisplayedLabels();
         const maxLen = labels.reduce((max, label) => Math.max(max, String(label || '').length), 0);
         const measuredLen = Math.max(maxLen, this.item || 0);
-        const iconPx = this.config && this.config.showIcons ? 30 : 0;
-        // Default MagicMirror font is ~20px (~11px/char). The previous 7px/char
-        // width let RAM/CPU value bars overlap the label text, especially with icons.
-        return Math.max(64, measuredLen * 11 + iconPx + 14);
+        const iconPx = this.config && this.config.showIcons ? 32 : 0;
+        // Hug the label text so CSS gap: 3em is the only space before values.
+        return Math.max(48, measuredLen * 10 + iconPx);
     },
 
     merge: function(target, ...sources) {
