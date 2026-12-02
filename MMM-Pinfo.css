@@ -1,6 +1,9 @@
 .Pinfo {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 3em;
+  row-gap: 0;
+  grid-auto-rows: 1.2em;
   justify-content: flex-start;
   font-size: initial;
   line-height: 1em;
@@ -8,16 +11,10 @@
 }
 
 .Pinfo .item {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 3em;
-  height: 1.2em;
+  display: contents;
 }
 
 .Pinfo .item .label {
-  order: 1;
   text-align: start;
   padding-right: 0;
   color: #bdf;
@@ -26,6 +23,7 @@
   white-space: nowrap;
   display: flex;
   align-items: center;
+  width: auto;
   flex: 0 0 auto;
   box-sizing: content-box;
 }
@@ -38,10 +36,10 @@
 }
 
 .Pinfo .item .container {
-  order: 2;
   height: 100%;
   margin-top: 0px;
   min-width: 0;
+  width: auto;
 }
 
 .Pinfo .item .container .value {
@@ -178,6 +176,7 @@
 
 /* Compact Badge Layout (Inline horizontal pill chips) */
 .Pinfo.layout-compact {
+  display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   gap: 6px;
@@ -185,6 +184,7 @@
 }
 
 .Pinfo.layout-compact .item {
+  display: flex;
   height: auto;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);

@@ -226,8 +226,7 @@ Module.register('MMM-Pinfo', {
 
         let label = document.createElement("div");
         label.className = "label";
-        label.style.width = this.labelSize + "px";
-        label.style.flex = "0 0 " + this.labelSize + "px";
+        this.applyLabelColumnSize(label);
         label.style.textAlign = this.config.labelAlign;
 
         if (this.config.showIcons && iconKey && this.config.icons && this.config.icons[iconKey]) {
@@ -242,9 +241,7 @@ Module.register('MMM-Pinfo', {
 
         let container = document.createElement("div");
         container.className = "container";
-        container.style.width = this.containerSize + "px";
-        container.style.flex = "1 1 auto";
-        container.style.minWidth = "0";
+        this.applyValueColumnSize(container);
 
         let value = document.createElement("div");
         value.className = "value";
@@ -269,8 +266,7 @@ Module.register('MMM-Pinfo', {
 
         let label = document.createElement("div");
         label.className = "label";
-        label.style.width = this.labelSize + "px";
-        label.style.flex = "0 0 " + this.labelSize + "px";
+        this.applyLabelColumnSize(label);
         label.style.textAlign = this.config.labelAlign;
 
         if (this.config.showIcons && iconKey && this.config.icons && this.config.icons[iconKey]) {
@@ -285,9 +281,7 @@ Module.register('MMM-Pinfo', {
 
         let container = document.createElement("div");
         container.className = "container";
-        container.style.width = this.containerSize + "px";
-        container.style.flex = "1 1 auto";
-        container.style.minWidth = "0";
+        this.applyValueColumnSize(container);
 
         let total = document.createElement("div");
         total.className = "total";
@@ -603,6 +597,29 @@ Module.register('MMM-Pinfo', {
         return labels;
     },
 
+    applyLabelColumnSize: function(label) {
+        // Pixel widths here become leftover empty space after "CPU Usage" and
+        // inflate the visual gap. Let CSS grid size the column to max-content
+        // unless the user set an explicit labelSize.
+        if (this.config && this.config.labelSize) {
+            label.style.width = this.config.labelSize + "px";
+            label.style.flex = "0 0 " + this.config.labelSize + "px";
+        } else {
+            label.style.width = "auto";
+            label.style.flex = "0 0 auto";
+        }
+    },
+
+    applyValueColumnSize: function(container) {
+        if (this.config && this.config.containerSize) {
+            container.style.width = this.config.containerSize + "px";
+        } else {
+            container.style.width = "auto";
+        }
+        container.style.flex = "1 1 auto";
+        container.style.minWidth = "0";
+    },
+
     computeLabelSize: function() {
         if (this.config && this.config.labelSize) return this.config.labelSize;
 
@@ -610,7 +627,6 @@ Module.register('MMM-Pinfo', {
         const maxLen = labels.reduce((max, label) => Math.max(max, String(label || '').length), 0);
         const measuredLen = Math.max(maxLen, this.item || 0);
         const iconPx = this.config && this.config.showIcons ? 32 : 0;
-        // Hug the label text so CSS gap: 3em is the only space before values.
         return Math.max(48, measuredLen * 10 + iconPx);
     },
 
