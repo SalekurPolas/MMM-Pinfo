@@ -157,6 +157,9 @@ Module.register('MMM-Pinfo', {
             this.config.itemAlign = 'center';
         }
 
+        this.labelSize = this.computeLabelSize();
+        this.containerSize = this.config.containerSize || 160;
+
         this.sendSocketNotification('CONFIG', this.config);
     },
 
@@ -223,7 +226,7 @@ Module.register('MMM-Pinfo', {
 
         let label = document.createElement("div");
         label.className = "label";
-        label.style.width = this.labelSize + "px";
+        this.applyLabelColumnSize(label);
         label.style.textAlign = this.config.labelAlign;
 
         if (this.config.showIcons && iconKey && this.config.icons && this.config.icons[iconKey]) {
@@ -238,7 +241,7 @@ Module.register('MMM-Pinfo', {
 
         let container = document.createElement("div");
         container.className = "container";
-        container.style.width = this.containerSize + "px";
+        this.applyValueColumnSize(container);
 
         let value = document.createElement("div");
         value.className = "value";
@@ -263,7 +266,7 @@ Module.register('MMM-Pinfo', {
 
         let label = document.createElement("div");
         label.className = "label";
-        label.style.width = this.labelSize + "px";
+        this.applyLabelColumnSize(label);
         label.style.textAlign = this.config.labelAlign;
 
         if (this.config.showIcons && iconKey && this.config.icons && this.config.icons[iconKey]) {
@@ -278,7 +281,7 @@ Module.register('MMM-Pinfo', {
 
         let container = document.createElement("div");
         container.className = "container";
-        container.style.width = this.containerSize + "px";
+        this.applyValueColumnSize(container);
 
         let total = document.createElement("div");
         total.className = "total";
@@ -569,9 +572,62 @@ Module.register('MMM-Pinfo', {
             this.checkWarning();
 
             this.config.containerSize ? this.containerSize = this.config.containerSize : this.containerSize = (this.container * 7) + 10;
-            this.config.labelSize ? this.labelSize = this.config.labelSize : this.labelSize = (this.item * 7) + 10;
+            this.labelSize = this.computeLabelSize();
             this.updateDom();
         }
+    },
+
+    getDisplayedLabels: function() {
+        const c = this.config || {};
+        const labels = [];
+        if (c.DEVICE && c.DEVICE.displayModel) labels.push(c.DEVICE.labelModel);
+        if (c.DEVICE && c.DEVICE.displaySerial) labels.push(c.DEVICE.labelSerial);
+        if (c.OS && c.OS.displayOs) labels.push(c.OS.labelOs);
+        if (c.NETWORK && c.NETWORK.displayType) labels.push(c.NETWORK.labelType);
+        if (c.NETWORK && c.NETWORK.displayIPv4) labels.push(c.NETWORK.labelIPv4);
+        if (c.NETWORK && c.NETWORK.displayIPv6) labels.push(c.NETWORK.labelIPv6);
+        if (c.NETWORK && c.NETWORK.displayMac) labels.push(c.NETWORK.labelMac);
+        if (c.NETWORK && c.NETWORK.displayPing) labels.push(c.NETWORK.labelPing);
+        if (c.RAM && c.RAM.displayRam) labels.push(c.RAM.labelRam);
+        if (c.STORAGE && c.STORAGE.displayStorage) labels.push(c.STORAGE.labelStorage);
+        if (c.CPU && c.CPU.displayType) labels.push(c.CPU.labelType);
+        if (c.CPU && c.CPU.displayUsage) labels.push(c.CPU.labelUsage);
+        if (c.CPU && c.CPU.displayTemp) labels.push(c.CPU.labelTemp);
+        if (c.UPTIME && c.UPTIME.displayUptime) labels.push(c.UPTIME.labelUptime);
+        return labels;
+    },
+
+    applyLabelColumnSize: function(label) {
+        // Pixel widths here become leftover empty space after "CPU Usage" and
+        // inflate the visual gap. Let CSS grid size the column to max-content
+        // unless the user set an explicit labelSize.
+        if (this.config && this.config.labelSize) {
+            label.style.width = this.config.labelSize + "px";
+            label.style.flex = "0 0 " + this.config.labelSize + "px";
+        } else {
+            label.style.width = "auto";
+            label.style.flex = "0 0 auto";
+        }
+    },
+
+    applyValueColumnSize: function(container) {
+        if (this.config && this.config.containerSize) {
+            container.style.width = this.config.containerSize + "px";
+        } else {
+            container.style.width = "auto";
+        }
+        container.style.flex = "1 1 auto";
+        container.style.minWidth = "0";
+    },
+
+    computeLabelSize: function() {
+        if (this.config && this.config.labelSize) return this.config.labelSize;
+
+        const labels = this.getDisplayedLabels();
+        const maxLen = labels.reduce((max, label) => Math.max(max, String(label || '').length), 0);
+        const measuredLen = Math.max(maxLen, this.item || 0);
+        const iconPx = this.config && this.config.showIcons ? 32 : 0;
+        return Math.max(48, measuredLen * 10 + iconPx);
     },
 
     merge: function(target, ...sources) {
