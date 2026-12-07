@@ -193,6 +193,51 @@ helper.collectDynamicInfo().then(() => {
     assert.strictEqual(tLowPower.hasUnderVoltage, true);
     console.log('✓ Pi throttle bitmask decoder passed');
 
+    // test cpu speed formatting
+    console.log('Testing formatCPUSpeed()...');
+    assert.strictEqual(helper.formatCPUSpeed(2.4), '2.4 GHz');
+    assert.strictEqual(helper.formatCPUSpeed(2.8), '2.8 GHz');
+    assert.strictEqual(helper.formatCPUSpeed(1.5), '1.5 GHz');
+    assert.strictEqual(helper.formatCPUSpeed(3.456), '3.46 GHz');
+    assert.strictEqual(helper.formatCPUSpeed(0.6), '600 MHz');
+    assert.strictEqual(helper.formatCPUSpeed(0), 'unknown');
+    assert.strictEqual(helper.formatCPUSpeed(null), 'unknown');
+    assert.strictEqual(helper.formatCPUSpeed(undefined), 'unknown');
+    assert.strictEqual(helper.formatCPUSpeed(NaN), 'unknown');
+    console.log('✓ formatCPUSpeed() passed all test cases');
+
+    // test cpu speed collection
+    console.log('Testing getCPUType() speed...');
+    return helper.getCPUType();
+}).then(() => {
+    console.log('CPU speed result:', helper.status.CPU.speed);
+    assert(typeof helper.status.CPU.speed === 'string');
+    assert(helper.status.CPU.speed === 'unknown' || /^\d+(\.\d+)? (GHz|MHz)$/.test(helper.status.CPU.speed));
+    console.log('✓ CPU speed collection passed');
+
+    // test version collection
+    console.log('Testing getVersionInfo()...');
+    global.version = '2.33.0';
+    helper.config = { VERSIONS: { displayMagicMirror: true, displayNode: true, displayNpm: true } };
+    return helper.getVersionInfo();
+}).then(() => {
+    console.log('Versions:', helper.status.VERSIONS);
+    assert.strictEqual(helper.status.VERSIONS.magicmirror, '2.33.0');
+    assert.strictEqual(helper.status.VERSIONS.node, process.versions.node);
+    assert(/^\d+\.\d+\.\d+/.test(helper.status.VERSIONS.npm) || helper.status.VERSIONS.npm === 'unknown');
+    console.log('✓ Version collection passed');
+
+    // versions that are not displayed are not collected
+    helper.status.VERSIONS = { magicmirror: 'unknown', node: 'unknown', npm: 'unknown' };
+    helper.config = { VERSIONS: { displayNode: true } };
+    return helper.getVersionInfo();
+}).then(() => {
+    assert.strictEqual(helper.status.VERSIONS.node, process.versions.node);
+    assert.strictEqual(helper.status.VERSIONS.magicmirror, 'unknown');
+    assert.strictEqual(helper.status.VERSIONS.npm, 'unknown');
+    delete global.version;
+    console.log('✓ Version collection skips hidden items');
+
     console.log('\n=============================================');
     console.log('ALL UNIT AND INTEGRATION CHECKS PASSED (100%)');
     console.log('=============================================');
