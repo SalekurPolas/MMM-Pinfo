@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+* **CPU Speed**: new optional `CPU.displaySpeed` item showing the CPU's maximum clock speed (e.g. `2.4 GHz`).
+* **Versions**: new optional `VERSIONS` section showing the installed MagicMirror², Node.js and npm versions (`displayMagicMirror`, `displayNode`, `displayNpm`).
+
+### Fixed
+* **Ping order**: the default `NETWORK.orderPing` was `7.5`, which CSS `order` ignores (it only accepts integers), so Ping always showed first. It is now `7`, placing Ping after MAC as intended.
+
 ## [1.1.0] - 2026-09-13
 
 ### Added
