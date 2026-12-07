@@ -543,6 +543,10 @@ To setup `MMM-Pinfo` module in MagicMirror², add the following section to the `
 - Support for multiple language is not yet complete.
 - If if have any other issues then let me know at [Issues](https://github.com/SalekurPolas/MMM-Pinfo/issues).
 
+## Contributing
+
+Contributions are welcome! Please open pull requests against the **`develop`** branch (`master` holds stable releases). Branch naming, commit style and testing steps are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
 ## Credits
 
 - Michael Teeuw for the awesome invention [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror).
