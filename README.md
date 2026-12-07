@@ -45,9 +45,11 @@ npm install
 | RAM             | Display total size, usage, and percentage usage of the RAM
 | Storage         | Display total size, usage, and percentage usage of the Storage
 | CPU type        | Display CPU type of the device
+| CPU speed       | Display the maximum clock speed of the CPU (e.g. 2.4 GHz)
 | CPU usage       | Display the percentage of usage
 | CPU temp        | Display current temperature of the CPU
 | System uptime   | Display the uptime of the system
+| Versions        | Display installed MagicMirror², Node.js and npm versions
 
 ## Configuration
 
@@ -372,7 +374,26 @@ To setup `MMM-Pinfo` module in MagicMirror², add the following section to the `
         <td align=center><code>12</code></td>
         <td>Order of CPU Temp</td>
       </tr>
-      <td><code>UPTIME.labelUptime</code></td>
+      <tr>
+        <td><code>CPU.labelSpeed</code></td>
+        <td align=center><code>string</code></td>
+        <td align=center><code>'CPU Speed'</code></td>
+        <td>Label of CPU Speed</td>
+      </tr>
+      <tr>
+        <td><code>CPU.displaySpeed</code></td>
+        <td align=center><code>boolean</code></td>
+        <td align=center><code>false</code></td>
+        <td>Display CPU Speed (maximum clock speed)</td>
+      </tr>
+      <tr>
+        <td><code>CPU.orderSpeed</code></td>
+        <td align=center><code>number</code></td>
+        <td align=center><code>10</code></td>
+        <td>Order of CPU Speed</td>
+      </tr>
+      <tr>
+        <td><code>UPTIME.labelUptime</code></td>
         <td align=center><code>string</code></td>
         <td align=center><code>'Uptime'</code></td>
         <td>Label of Uptime</td>
@@ -388,6 +409,60 @@ To setup `MMM-Pinfo` module in MagicMirror², add the following section to the `
         <td align=center><code>number</code></td>
         <td align=center><code>13</code></td>
         <td>Order of Uptime</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.labelMagicMirror</code></td>
+        <td align=center><code>string</code></td>
+        <td align=center><code>'MagicMirror'</code></td>
+        <td>Label of MagicMirror² version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.displayMagicMirror</code></td>
+        <td align=center><code>boolean</code></td>
+        <td align=center><code>false</code></td>
+        <td>Display installed MagicMirror² version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.orderMagicMirror</code></td>
+        <td align=center><code>number</code></td>
+        <td align=center><code>14</code></td>
+        <td>Order of MagicMirror² version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.labelNode</code></td>
+        <td align=center><code>string</code></td>
+        <td align=center><code>'Node.js'</code></td>
+        <td>Label of Node.js version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.displayNode</code></td>
+        <td align=center><code>boolean</code></td>
+        <td align=center><code>false</code></td>
+        <td>Display Node.js version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.orderNode</code></td>
+        <td align=center><code>number</code></td>
+        <td align=center><code>15</code></td>
+        <td>Order of Node.js version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.labelNpm</code></td>
+        <td align=center><code>string</code></td>
+        <td align=center><code>'npm'</code></td>
+        <td>Label of npm version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.displayNpm</code></td>
+        <td align=center><code>boolean</code></td>
+        <td align=center><code>false</code></td>
+        <td>Display npm version</td>
+      </tr>
+      <tr>
+        <td><code>VERSIONS.orderNpm</code></td>
+        <td align=center><code>number</code></td>
+        <td align=center><code>16</code></td>
+        <td>Order of npm version</td>
       </tr>
       <tr>
         <td><code>WARNING.enable</code></td>
@@ -515,13 +590,30 @@ To setup `MMM-Pinfo` module in MagicMirror², add the following section to the `
 
         labelTemp: 'CPU Temp',
         displayTemp: true,
-        orderTemp: 12
+        orderTemp: 12,
+
+        labelSpeed: 'CPU Speed',
+        displaySpeed: false,
+        orderSpeed: 10
       },
       UPTIME: {
-          labelUptime: 'Uptime',
-          displayUptime: false,
-          orderUptime: 13
-        },
+        labelUptime: 'Uptime',
+        displayUptime: false,
+        orderUptime: 13
+      },
+      VERSIONS: {
+        labelMagicMirror: 'MagicMirror',
+        displayMagicMirror: false,
+        orderMagicMirror: 14,
+
+        labelNode: 'Node.js',
+        displayNode: false,
+        orderNode: 15,
+
+        labelNpm: 'npm',
+        displayNpm: false,
+        orderNpm: 16
+      },
       WARNING: {
         enable: false,
         interval: 1000 * 60 * 5,

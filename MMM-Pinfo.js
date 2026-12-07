@@ -28,7 +28,11 @@ Module.register('MMM-Pinfo', {
             cpuType: 'fas fa-microchip',
             cpuUsage: 'fas fa-tachometer-alt',
             cpuTemp: 'fas fa-thermometer-half',
-            uptime: 'fas fa-clock'
+            cpuSpeed: 'fas fa-wave-square',
+            uptime: 'fas fa-clock',
+            magicmirror: 'fas fa-magic',
+            node: 'fab fa-node-js',
+            npm: 'fab fa-npm'
         },
 
         DEVICE: {
@@ -88,12 +92,29 @@ Module.register('MMM-Pinfo', {
 
             labelTemp: 'CPU Temp',
             displayTemp: true,
-            orderTemp: 12
+            orderTemp: 12,
+
+            labelSpeed: 'CPU Speed',
+            displaySpeed: false,
+            orderSpeed: 10
         },
         UPTIME: {
             labelUptime: 'Uptime',
             displayUptime: false,
             orderUptime: 13,
+        },
+        VERSIONS: {
+            labelMagicMirror: 'MagicMirror',
+            displayMagicMirror: false,
+            orderMagicMirror: 14,
+
+            labelNode: 'Node.js',
+            displayNode: false,
+            orderNode: 15,
+
+            labelNpm: 'npm',
+            displayNpm: false,
+            orderNpm: 16
         },
         WARNING: {
             enable: false,
@@ -140,10 +161,16 @@ Module.register('MMM-Pinfo', {
             },
             CPU: {
                 type: 'Loading...',
+                speed: 'Loading...',
                 usage: 0,
                 temp: 0
             },
             UPTIME: 'Loading...',
+            VERSIONS: {
+                magicmirror: 'Loading...',
+                node: 'Loading...',
+                npm: 'Loading...'
+            },
         };
 
         this.config = this.merge({}, this.defaults, this.config);
@@ -208,9 +235,13 @@ Module.register('MMM-Pinfo', {
         if (this.config.RAM.displayRam) wrapper.appendChild(this.getDomMemory());
         if (this.config.STORAGE.displayStorage) wrapper.appendChild(this.getDomStorage());
         if (this.config.CPU.displayType) wrapper.appendChild(this.getDomCPUType());
+        if (this.config.CPU.displaySpeed) wrapper.appendChild(this.getDomCPUSpeed());
         if (this.config.CPU.displayUsage) wrapper.appendChild(this.getDomCPUUsage());
         if (this.config.CPU.displayTemp) wrapper.appendChild(this.getDomCPUTemp());
         if (this.config.UPTIME.displayUptime) wrapper.appendChild(this.getDomUptime());
+        if (this.config.VERSIONS.displayMagicMirror) wrapper.appendChild(this.getDomMagicMirrorVersion());
+        if (this.config.VERSIONS.displayNode) wrapper.appendChild(this.getDomNodeVersion());
+        if (this.config.VERSIONS.displayNpm) wrapper.appendChild(this.getDomNpmVersion());
         
         return wrapper;
     },
@@ -410,6 +441,42 @@ Module.register('MMM-Pinfo', {
             this.config.CPU.labelType,
             this.status.CPU.type,
             'cpuType'
+        );
+    },
+
+    getDomCPUSpeed: function() {
+        return this.createItemElement(
+            this.config.CPU.orderSpeed,
+            this.config.CPU.labelSpeed,
+            this.status.CPU.speed,
+            'cpuSpeed'
+        );
+    },
+
+    getDomMagicMirrorVersion: function() {
+        return this.createItemElement(
+            this.config.VERSIONS.orderMagicMirror,
+            this.config.VERSIONS.labelMagicMirror,
+            this.status.VERSIONS.magicmirror,
+            'magicmirror'
+        );
+    },
+
+    getDomNodeVersion: function() {
+        return this.createItemElement(
+            this.config.VERSIONS.orderNode,
+            this.config.VERSIONS.labelNode,
+            this.status.VERSIONS.node,
+            'node'
+        );
+    },
+
+    getDomNpmVersion: function() {
+        return this.createItemElement(
+            this.config.VERSIONS.orderNpm,
+            this.config.VERSIONS.labelNpm,
+            this.status.VERSIONS.npm,
+            'npm'
         );
     },
 

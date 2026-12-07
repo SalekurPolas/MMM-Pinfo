@@ -4,6 +4,7 @@ const si = require('systeminformation');
 const NodeHelper = require('node_helper');
 const Log = require('logger');
 const { exec } = require('child_process');
+const path = require('path');
 
 module.exports = NodeHelper.create({
     start() {
@@ -37,10 +38,16 @@ module.exports = NodeHelper.create({
           },
           CPU: {
             type: 'unknown',
+            speed: 'unknown',
             usage: 0,
             temp: 0
           },
-          UPTIME: 'unknown'
+          UPTIME: 'unknown',
+          VERSIONS: {
+            magicmirror: 'unknown',
+            node: 'unknown',
+            npm: 'unknown'
+          }
         };
     },
 
@@ -68,7 +75,8 @@ module.exports = NodeHelper.create({
         await Promise.allSettled([
             this.getDeviceInfo(),
             this.getOSInfo(),
-            this.getCPUType()
+            this.getCPUType(),
+            this.getVersionInfo()
         ]);
 
         this.scheduler();
@@ -239,8 +247,58 @@ module.exports = NodeHelper.create({
         try {
             const data = await si.cpu();
             this.status['CPU'].type = data.brand || data.manufacturer || 'unknown';
+            this.status['CPU'].speed = this.formatCPUSpeed(data.speedMax || data.speed);
         } catch (error) {
             Log.error(`Error while getting CPU type: ${error}`);
+        }
+    },
+
+    formatCPUSpeed(ghz) {
+        const value = Number(ghz);
+
+        if (!ghz || isNaN(value) || value <= 0) {
+            return 'unknown';
+        }
+
+        if (value < 1) {
+            return Math.round(value * 1000) + ' MHz';
+        }
+
+        return parseFloat(value.toFixed(2)) + ' GHz';
+    },
+
+    async getVersionInfo() {
+        const versions = (this.config && this.config.VERSIONS) || {};
+
+        if (versions.displayMagicMirror) {
+            this.status['VERSIONS'].magicmirror = this.getMagicMirrorVersion();
+        }
+
+        if (versions.displayNode) {
+            this.status['VERSIONS'].node = process.versions.node || 'unknown';
+        }
+
+        if (versions.displayNpm) {
+            try {
+                const data = await si.versions('npm');
+                this.status['VERSIONS'].npm = (data && data.npm) || 'unknown';
+            } catch (error) {
+                Log.error(`Error while getting npm version: ${error}`);
+            }
+        }
+    },
+
+    getMagicMirrorVersion() {
+        if (global.version) {
+            return global.version;
+        }
+
+        try {
+            const root = global.root_path || path.resolve(__dirname, '..', '..');
+            const pkg = require(path.join(root, 'package.json'));
+            return (pkg.name === 'magicmirror' && pkg.version) || 'unknown';
+        } catch (error) {
+            return 'unknown';
         }
     },
 
