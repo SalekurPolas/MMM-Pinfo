@@ -275,7 +275,7 @@ To setup `MMM-Pinfo` module in MagicMirror², add the following section to the `
       <tr>
         <td><code>NETWORK.orderPing</code></td>
         <td align=center><code>number</code></td>
-        <td align=center><code>7.5</code></td>
+        <td align=center><code>7</code></td>
         <td>Order of Ping</td>
       </tr>
       <tr>

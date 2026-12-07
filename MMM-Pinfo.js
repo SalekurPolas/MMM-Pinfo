@@ -68,7 +68,7 @@ Module.register('MMM-Pinfo', {
 
             labelPing: 'Ping',
             displayPing: false,
-            orderPing: 7.5,
+            orderPing: 7,
             pingHost: null
         },
         RAM: {
