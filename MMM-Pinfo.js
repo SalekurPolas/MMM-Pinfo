@@ -252,6 +252,8 @@ Module.register('MMM-Pinfo', {
         if (valueText && String(valueText).length > this.container) this.container = String(valueText).length;
 
         container.appendChild(value);
+        label.style.order = order;
+        container.style.order = order;
         wrapper.appendChild(label);
         wrapper.appendChild(container);
         
@@ -309,6 +311,8 @@ Module.register('MMM-Pinfo', {
 
         total.appendChild(used);
         container.appendChild(total);
+        label.style.order = order;
+        container.style.order = order;
         wrapper.appendChild(label);
         wrapper.appendChild(container);
         
