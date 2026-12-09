@@ -5,17 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.0] - 2026-12-07
+## [1.2.0] - 2026-12-09
 
 ### Added
 * **CPU Speed**: new optional `CPU.displaySpeed` item showing the CPU's maximum clock speed (e.g. `2.4 GHz`).
 * **Versions**: new optional `VERSIONS` section showing the installed MagicMirror², Node.js and npm versions (`displayMagicMirror`, `displayNode`, `displayNpm`).
 
 ### Fixed
+* **Label overlap**: with icons enabled, RAM, Storage, CPU Usage and CPU Temp value bars could cover their labels. The label column is now sized to fit its text (icon included), with a fixed gap before the values; `order*` settings still apply ([#37](https://github.com/SalekurPolas/MMM-Pinfo/pull/37), thanks @msimon360).
 * **Ping order**: the default `NETWORK.orderPing` was `7.5`, which CSS `order` ignores (it only accepts integers), so Ping always showed first. It is now `7`, placing Ping after MAC as intended.
 
 ### Changed
-* **Dependencies**: `systeminformation` updated to 5.33.26; CI actions updated to `actions/checkout` and `actions/setup-node` v7.
+* **Dependencies**: `systeminformation` updated to 5.33.31; CI actions updated to `actions/checkout` and `actions/setup-node` v7.
 * **Contributing**: added a contributing guide and pull request template. Pull requests now target the `develop` branch, and CI runs on `develop` too.
 
 ## [1.1.0] - 2026-09-13
